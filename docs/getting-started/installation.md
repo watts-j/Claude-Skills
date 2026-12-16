@@ -13,7 +13,7 @@ git clone https://github.com/borghei/Claude-Skills.git
 cd Claude-Skills
 ```
 
-This gives you all 411 skills, 1,099 tools, and 16 agents in one checkout.
+This gives you all 411 skills, 1,103 tools, and 16 agents in one checkout.
 
 ## Option B: Skill Installer CLI
 

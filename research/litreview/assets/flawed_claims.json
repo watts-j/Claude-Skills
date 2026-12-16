@@ -1,0 +1,12 @@
+{"records_file": "sample_extraction.json",
+ "claims": [
+  {"id": "C1", "text": "Adherence to time-restricted eating is high.",
+   "cites": ["S-001"],
+   "evidence": [{"source": "S-001", "stance": "supports", "quote": "86% completing the trial", "page": 3}]},
+  {"id": "C2", "text": "Time-restricted eating lowers HbA1c more than caloric restriction.",
+   "cites": ["S-001", "S-009"],
+   "evidence": [{"source": "S-001", "stance": "partial", "quote": "more than in the control group", "page": 3},
+                {"source": "S-002", "stance": "supports", "quote": "participants who fasted", "page": 3}]},
+  {"id": "C3", "text": "Benefits persist beyond two years.",
+   "cites": ["S-002"],
+   "evidence": [{"source": "S-002", "stance": "supports", "quote": "benefits persisted for three years", "page": 3}]}]}

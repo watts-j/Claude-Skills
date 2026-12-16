@@ -1,0 +1,88 @@
+{
+ "_note": "Template for one extraction record per included source. Copy a record into the 'records' list of an extraction file (see sample_extraction.json) and run scripts/extraction_check.py. Every quote is verbatim, under 15 words, with its page. A field the paper does not report: value null, quote \"NOT REPORTED\".",
+ "review_name": "",
+ "research_question": "",
+ "texts_dir": "texts",
+ "key_terms": [
+  "<term the review must define>"
+ ],
+ "adopted_definitions": {
+  "<term>": {
+   "source": "<record id>",
+   "reason": "<why this definition>"
+  }
+ },
+ "records": [
+  {
+   "id": "S-001",
+   "citation": "<Author year>",
+   "title": "<full title>",
+   "text_file": "<id>.txt",
+   "quality": "high | medium | low",
+   "summary": "<length the user asked for; written from the paper, not from memory>",
+   "metadata": {
+    "year": 0,
+    "peer_reviewed": true,
+    "preprint": false,
+    "retracted": false,
+    "citation_count": 0,
+    "study_type": "<RCT | cohort | qualitative | ...>",
+    "relevance_to_question": "high | medium | low",
+    "seminal": false,
+    "doi": "<10.xxxx/...>",
+    "url": ""
+   },
+   "evidence": {
+    "method_described": {
+     "value": true,
+     "quote": "<verbatim>",
+     "page": 0
+    },
+    "sample_size_adequate": {
+     "value": true,
+     "quote": "<verbatim>",
+     "page": 0
+    },
+    "data_or_code_available": {
+     "value": null,
+     "quote": "NOT REPORTED"
+    }
+   },
+   "method": {
+    "text": "<design in one line>",
+    "quote": "<verbatim>",
+    "page": 0
+   },
+   "sample": {
+    "text": "<who, how many, where>",
+    "quote": "<verbatim>",
+    "page": 0
+   },
+   "limitations": {
+    "text": "<as the authors state them>",
+    "quote": "<verbatim>",
+    "page": 0
+   },
+   "theme_findings": [
+    {
+     "theme": "<theme>",
+     "stance": "supports | partial | disconfirms",
+     "note": "<result>",
+     "quote": "<verbatim>",
+     "page": 0
+    }
+   ],
+   "definitions": [
+    {
+     "term": "<term>",
+     "definition": "<as the source gives it>",
+     "quote": "<verbatim>",
+     "page": 0,
+     "defined_by": "self | cites",
+     "cited_source": "<if cites: the original>",
+     "original_checked": false
+    }
+   ]
+  }
+ ]
+}

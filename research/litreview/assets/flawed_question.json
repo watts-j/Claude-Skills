@@ -1,5 +1,7 @@
 {"research_question": "Does fasting help?",
  "frame": "pico",
  "terms": {"intervention": ["fasting"], "outcome": []},
- "filters": {"year_min": 2026, "year_max": 2015},
+ "filters": {"year_min": 2026, "year_max": 2015, "languages": ["English"]},
+ "criteria": [{"id": "E1", "kind": "exclude", "rule": "non-English"},
+              {"id": "E1", "kind": "maybe", "rule": "", "reason": "too old"}],
  "databases": ["PubMed", "MyCustomDB"]}

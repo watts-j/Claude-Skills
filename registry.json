@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-03T19:10:56+00:00",
+  "generated_at": "2026-12-16T19:25:40+00:00",
   "repository": "claude-skills",
   "skill_count": 411,
   "domain_count": 21,
@@ -6555,7 +6555,7 @@
     {
       "name": "litreview",
       "domain": "research",
-      "description": "Literature review for academic and R&D research: search strategy, source assessment, synthesis, and citation management. Use when conducting a systematic literature review, building a bibliography, or preparing a research-grounded report. Builds per-database Boolean queries, triages sources on quality and relevance, and builds a theme evidence table with gaps. Use when you have a research question, a list of sources with metadata, or tagged findings to check.",
+      "description": "Literature review for academic and R&D research: overview, search strategy, source assessment, extraction from PDFs, definitions, synthesis, claim checking and drafting. Use when conducting a systematic literature review, building a bibliography, updating an older review, finding evidence for a claim, or drafting a review section. Builds broad and narrow Boolean queries per database, imports RIS/BibTeX exports, triages sources, checks quotes against source texts, and builds a theme evidence table with gaps.",
       "tags": [
         "literature-review",
         "research",
@@ -6564,8 +6564,8 @@
         "prisma",
         "academic"
       ],
-      "version": "1.0.0",
-      "updated": "2026-05-27",
+      "version": "1.1.0",
+      "updated": "2026-12-16",
       "path": "research/litreview",
       "has_scripts": true,
       "has_references": true

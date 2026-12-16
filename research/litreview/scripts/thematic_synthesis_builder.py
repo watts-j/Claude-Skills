@@ -13,6 +13,11 @@ internal heuristic for triage, not a published standard; they count sources, the
   disconfirmed only disconfirming sources
   anecdotal    one supporting source, or only partial / low-quality support
 
+Overview themes: "overview_themes" lists the themes from the overview Claude wrote from memory
+before the search (assets/overview_template.md). Each is added to the theme list. One that no
+collected source addresses is reported as "overview-not-found", not as a plain gap: either the
+search missed it or the overview was wrong, and the user decides which.
+
 Usage:
     python3 thematic_synthesis_builder.py tagged_sources.json
     python3 thematic_synthesis_builder.py --input tagged_sources.json --format json
@@ -21,6 +26,7 @@ Input schema:
 {
   "review_name": "X on Y in Z",
   "themes": ["theme1", "theme2"],
+  "overview_themes": ["theme from the overview"],      # optional
   "sources": [{"id": "S-001", "citation": "Smith et al. 2023", "quality": "high",
                "theme_findings": [{"theme": "theme1", "stance": "supports", "note": "..."}]}]
 }
@@ -46,6 +52,8 @@ FIX = {
     "moderate": "add one more high-quality supporting source to call it strong",
     "contested": "write up both sides and explain the difference (population, method, date)",
     "disconfirmed": "revisit the theme: the evidence points against it",
+    "overview-not-found": "decide whether the search missed it (add terms and search again) or the "
+                          "overview was wrong (drop the claim)",
 }
 
 
@@ -85,6 +93,13 @@ def build(state: dict[str, Any]) -> dict[str, Any]:
                 t = str(tf.get("theme", "")).strip()
                 if t and t not in themes:
                     themes.append(t)
+    ov_raw = state.get("overview_themes") or []
+    if not isinstance(ov_raw, list) or not all(isinstance(t, str) for t in ov_raw):
+        raise BadInput("'overview_themes' must be a list of strings")
+    overview = list(dict.fromkeys(t.strip() for t in ov_raw if t.strip()))
+    for t in overview:
+        if t not in themes:
+            themes.append(t)
     if not themes:
         raise BadInput("no themes: declare 'themes' or tag sources with theme_findings")
 
@@ -126,7 +141,9 @@ def build(state: dict[str, Any]) -> dict[str, Any]:
     rows = []
     for t in themes:
         c = classify(sup[t], dis[t], part[t])
-        rows.append({"theme": t, "classification": c,
+        if c == "gap" and t in overview:
+            c = "overview-not-found"
+        rows.append({"theme": t, "classification": c, "from_overview": t in overview,
                      "supports": {k: sup[t].count(k) for k in ("high", "medium", "low")},
                      "disconfirms": {k: dis[t].count(k) for k in ("high", "medium", "low")},
                      "partial": part[t], "sources_addressing": len(detail[t]),
@@ -142,12 +159,14 @@ def build(state: dict[str, Any]) -> dict[str, Any]:
                  "themes_declared": declared},
         "themes": rows,
         "gaps": [r["theme"] for r in rows if r["classification"] == "gap"],
+        "overview_not_found": [r["theme"] for r in rows if r["classification"] == "overview-not-found"],
         "contested": [r["theme"] for r in rows if r["classification"] == "contested"],
         "well_supported": [r["theme"] for r in rows if r["classification"] == "strong"],
         "findings": findings,
         "verdict": "PASS" if not findings else f"FIX {len(findings)} issue(s)",
         "next_actions": [a for a in (
             "Search for evidence on the gap themes." if any(r["classification"] == "gap" for r in rows) else "",
+            "Check each overview theme not found in the sources." if any(r["classification"] == "overview-not-found" for r in rows) else "",
             "Write the contested themes as two-sided discussions." if any(r["classification"] == "contested" for r in rows) else "",
             "Correct the tagging problems listed above and re-run." if problems else "") if a][:3],
     }
@@ -158,7 +177,7 @@ def render(r: dict[str, Any]) -> str:
          f"Read: {r['read']['sources']} sources ({r['read']['rated_sources']} rated), {r['read']['themes']} themes", ""]
     for t in r["themes"]:
         s, d = t["supports"], t["disconfirms"]
-        L.append(f"{t['theme'][:40]:40} {t['classification']:13} supports H/M/L {s['high']}/{s['medium']}/{s['low']}"
+        L.append(f"{t['theme'][:40]:40} {t['classification']:18} supports H/M/L {s['high']}/{s['medium']}/{s['low']}"
                  f"  disconfirms {d['high']}/{d['medium']}/{d['low']}  partial {t['partial']}")
     if r["findings"]:
         L += ["", "Findings:"]

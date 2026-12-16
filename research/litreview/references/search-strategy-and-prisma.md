@@ -172,7 +172,68 @@ Not every review is systematic. Alternatives:
 
 Be clear about which type of review you're producing.
 
-## 10. Common pitfalls
+## 10. Broad and narrow queries
+
+`search_strategy_builder.py` writes two queries per database:
+
+- **Narrow:** every concept joined with AND. Fewer records, higher precision.
+- **Broad:** only the core concepts (default: the first two in the frame, e.g. population and
+  intervention for PICO; set `core_concepts` to change them). More records, fewer missed studies.
+
+Run both on the same day and record both hit counts. Screen the broad set when its size is
+manageable; otherwise screen the narrow set and say so in the methods. If the broad and narrow
+queries are the same, the question has too few concepts to narrow.
+
+## 11. A reason for every criterion
+
+Each inclusion or exclusion criterion, and each filter (years, languages, study types), carries a
+one-sentence reason: the scope limit, method standard or practical constraint behind it. Record
+the reasons before searching (`criteria` and `filter_reasons` in the question file). The builder
+flags any criterion or filter without one and prints a criteria table for the methods section.
+Claude may draft reasons; the user confirms or edits them before the search runs.
+
+## 12. Running the searches
+
+The scripts never query a database. The searches run by one of three routes, and each is logged
+the same way: database, date, exact query, hit count.
+
+1. **The database's own interface.** The user runs each query, then exports the results as RIS or
+   BibTeX. `import_records.py` merges the exports, removes duplicates by DOI, and writes the
+   source scorer's input file.
+2. **A browser tool.** When Claude has a browser tool (for example Claude in Chrome or the
+   Claude app's built-in browser) and the user has logged in to the database through their
+   library, Claude enters each query in the database's search page, records the hit count, and
+   uses the database's own export function. The user logs in; Claude never handles credentials.
+   Many licences forbid automated or bulk downloading: check the library's terms for each
+   database before using this route.
+   **Rate limits:** wait between queries; stop when the database shows a rate-limit or CAPTCHA
+   page; record which queries ran; continue later from the first query that did not.
+3. **A search connector.** When a search connector is connected in Claude, Claude may run the
+   queries through it. Record which databases the connector cannot reach. Connector results add
+   to the database searches; they do not replace them, because a connector's relevance ranking
+   cannot be repeated exactly.
+
+### Library databases: where each query goes (checked 2026-12-16)
+
+| Database | Query form written by the builder | Vendor source |
+|---|---|---|
+| EBSCO (EBSCOhost) | `(TI (...) OR AB (...))` per concept. A field code applies to a parenthesised group. Type terms in lowercase; quote an uppercase two-letter term, which EBSCO would read as a field code. Field codes vary by database | EBSCO Connect, "Searching with Field Codes" and "EBSCOhost XB Field Code" (connect.ebsco.com) |
+| ScienceDirect | Plain Boolean groups, pasted into Advanced search > "Title, abstract, or author-specified keywords". AND, OR, NOT in uppercase; parentheses for nesting; quotes for phrases; no proximity operators | ScienceDirect Support Center, "How do I use the advanced search?" (service.elsevier.com, answer 25974) |
+| Gale | Plain Boolean groups; choose the field in Advanced Search's Field drop-down. Gale's tip sheet documents no typed field codes and does not say how typed Boolean operators are treated | Gale, "Advanced Search Tip Sheet" (support.gale.com/doc/tips-advanced-search) |
+| Web of Science (Web of Knowledge) | `TS=(...)` | Already in the builder |
+
+## 13. Updating an existing review
+
+1. Score the old reference list with `source_quality_scorer.py` and read its age profile.
+2. Rerun the search strategy with `year_min` set to the date of the old search.
+3. Claude may suggest newer papers; each, with a DOI or link, stays unverified until the user
+   opens it and confirms it is the paper named.
+
+Keep recent and foundational work in balance: mark foundational works `"seminal": true` so the
+recency check does not count against them, and judge the recent share against the field. The
+recent-share minimum (`--min-recent-share`) is off by default.
+
+## 14. Common pitfalls
 
 - **Google Scholar as the only database.** Inconsistent indexing; not comprehensive.
 - **No subject thesaurus.** Misses synonyms.
