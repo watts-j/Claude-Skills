@@ -16,9 +16,20 @@ Decision rules, in order:
   met share >= 0.5                           -> candidate (read in full to decide)
   otherwise                                  -> marginal (skim; exclude unless it adds something)
 
+Seminal sources: a source marked "seminal": true is an early work later research builds on. Its
+recency check is "not applicable" and is left out of its counts. It needs a "doi" or "url" so the
+user can confirm the paper exists. The report lists seminal sources separately, and flags a review
+in which no source is marked seminal.
+
+Age profile: over the include and candidate sources that are not seminal, the report gives the
+share published within --recent-window years (default 5) and the median age. Sources with no year
+are listed as "age not recorded" and left out of both. With --min-recent-share set (0-1), a share
+below it is a finding; by default the share is reported and raises no finding.
+
 Usage:
     python3 source_quality_scorer.py sources.json
     python3 source_quality_scorer.py --input sources.json --format json --max-age 10
+    python3 source_quality_scorer.py sources.json --recent-window 5 --min-recent-share 0.6
 
 Input schema:
 {
@@ -28,7 +39,8 @@ Input schema:
                "peer_reviewed": true, "preprint": false, "retracted": false,
                "method_described": true, "sample_size_adequate": true,
                "data_or_code_available": false, "citation_count": 47,
-               "study_type": "RCT", "relevance_to_question": "high"}]   # high|medium|low
+               "study_type": "RCT", "relevance_to_question": "high",   # high|medium|low
+               "seminal": false, "doi": "10.xxxx/...", "url": "https://..."}]   # all three optional
 }
 Thresholds (heuristics): recent = age <= --max-age years (default 10); cited = >= 3 citations per
 year since publication (raw counts differ by field, so treat as a weak signal).
@@ -88,7 +100,9 @@ def assess(s: dict[str, Any], year_now: int, max_age: int) -> dict[str, Any]:
     if year is not None and not 1500 <= year <= year_now + 1:
         raise BadInput(f"source {sid}: year {year} is not a plausible publication year")
     age = None if year is None else max(0, year_now - year)
-    checks["recency"] = None if age is None else age <= max_age
+    seminal = _bool(s, "seminal") or False
+    link = next((str(s[k]).strip() for k in ("doi", "url") if isinstance(s.get(k), str) and s[k].strip()), "")
+    checks["recency"] = "n/a" if seminal else (None if age is None else age <= max_age)
     checks["citation_rate"] = None if (cites is None or age is None) else (cites / max(1, age) >= 3)
     rel = s.get("relevance_to_question")
     if rel is not None:
@@ -103,6 +117,7 @@ def assess(s: dict[str, Any], year_now: int, max_age: int) -> dict[str, Any]:
     unrec = [n for n, v in checks.items() if v is None]
     failed = [n for n, v in checks.items() if v is False]
     met = [n for n, v in checks.items() if v is True]
+    not_applicable = [n for n, v in checks.items() if v == "n/a"]
     recorded = len(met) + len(failed)
 
     if retracted:
@@ -129,17 +144,44 @@ def assess(s: dict[str, Any], year_now: int, max_age: int) -> dict[str, Any]:
             fixes.append("read the full text; " + (f"weak on: {', '.join(failed)}" if failed else "confirm relevance"))
     if unrec and decision in ("include", "candidate", "marginal"):
         fixes.append("record the missing metadata: " + ", ".join(unrec))
+    no_link = seminal and not link
+    if no_link:
+        reasons.append("seminal source has no doi or url")
+        fixes.append("add a doi or url so the paper can be checked before it is cited")
     return {
         "id": sid, "title": title or "", "decision": decision, "relevance": rel,
-        "met": met, "not_met": failed, "not_recorded": unrec,
+        "met": met, "not_met": failed, "not_recorded": unrec, "not_applicable": not_applicable,
         "study_type": s.get("study_type"), "preprint": bool(pre),
+        "seminal": seminal, "link": link, "year": year, "age": age,
         "reasons": reasons, "fix": "; ".join(fixes),
-        "needs_action": decision in ("exclude", "cannot decide", "marginal") or bool(unrec),
+        "needs_action": decision in ("exclude", "cannot decide", "marginal") or bool(unrec) or no_link,
         "label": label,
     }
 
 
-def build(state: dict[str, Any], max_age: int) -> dict[str, Any]:
+def age_profile(results: list[dict[str, Any]], window: int, min_share) -> dict[str, Any]:
+    pool = [r for r in results if r["decision"] in ("include", "candidate") and not r["seminal"]]
+    aged = sorted(r["age"] for r in pool if r["age"] is not None)
+    recent = sum(1 for a in aged if a <= window)
+    share = round(recent / len(aged), 2) if aged else None
+    if aged:
+        mid = len(aged) // 2
+        median = aged[mid] if len(aged) % 2 else (aged[mid - 1] + aged[mid]) / 2
+    else:
+        median = None
+    return {"window_years": window, "sources_counted": len(aged), "recent": recent,
+            "recent_share": share, "median_age_years": median,
+            "age_not_recorded": [r["id"] for r in pool if r["age"] is None],
+            "min_recent_share": min_share,
+            "below_minimum": (min_share is not None and share is not None and share < min_share)}
+
+
+RECENCY_FIX = ("Check the date of the last search and rerun from that date if time has passed. Add any "
+               "newer terms to the search. If neither applies, record that the field has published "
+               "little recently.")
+
+
+def build(state: dict[str, Any], max_age: int, window: int = 5, min_share=None) -> dict[str, Any]:
     srcs = state.get("sources")
     if not isinstance(srcs, list) or not srcs:
         raise BadInput("'sources' is missing or empty: add at least one source")
@@ -165,6 +207,18 @@ def build(state: dict[str, Any], max_age: int) -> dict[str, Any]:
     for d in dupes:
         findings.append({"source": d, "quote": d, "decision": "duplicate id",
                          "issue": "id used more than once", "fix": "give each source a unique id"})
+    seminal = [r for r in results if r["seminal"]]
+    if not seminal:
+        findings.append({"source": "(review)", "quote": "(review)", "decision": "no seminal source",
+                         "issue": "no source is marked seminal",
+                         "fix": "name the foundational works (seminal: true, with doi or url), "
+                                "or state that the field has none"})
+    profile = age_profile(results, window, min_share)
+    if profile["below_minimum"]:
+        findings.append({"source": "(review)", "quote": "(review)", "decision": "recent share low",
+                         "issue": f"recent share {profile['recent_share']:.2f} below {min_share:.2f} "
+                                  f"(published within {window} years)",
+                         "fix": RECENCY_FIX})
     return {
         "as_of": str(as_of) if as_of else f"{year_now} (today)",
         "research_question": state.get("research_question", ""),
@@ -173,6 +227,9 @@ def build(state: dict[str, Any], max_age: int) -> dict[str, Any]:
         "read": {"sources": len(srcs)},
         "decision_counts": counts,
         "sources": results,
+        "seminal_sources": [{"id": r["id"], "title": r["title"], "year": r["year"], "link": r["link"]}
+                            for r in seminal],
+        "age_profile": profile,
         "findings": findings,
         "verdict": "PASS" if not findings else f"FIX {len(findings)} source(s)",
         "next_actions": _next(counts),
@@ -197,6 +254,18 @@ def render(r: dict[str, Any]) -> str:
         L.append(f"{s['id']}  {s['decision'].upper():13} met {len(s['met'])}/"
                  f"{len(s['met']) + len(s['not_met'])} recorded, {len(s['not_recorded'])} not recorded"
                  f"  {s['title'][:60]}")
+    if r["seminal_sources"]:
+        L += ["", "Seminal sources (recency not applied):"]
+        L += [f"  {s['id']}  {s['year'] or '?'}  {s['title'][:60]}  {s['link'] or 'NO DOI OR URL'}"
+              for s in r["seminal_sources"]]
+    a = r["age_profile"]
+    share = "n/a" if a["recent_share"] is None else f"{a['recent_share']:.2f}"
+    L += ["", f"Age profile (include + candidate, not seminal): {a['recent']}/{a['sources_counted']} within "
+              f"{a['window_years']} years, recent share {share}, median age "
+              f"{'n/a' if a['median_age_years'] is None else a['median_age_years']}"
+              + (f", minimum {a['min_recent_share']:.2f}" if a["min_recent_share"] is not None else ", no minimum set")]
+    if a["age_not_recorded"]:
+        L.append("  age not recorded: " + ", ".join(a["age_not_recorded"]))
     if r["findings"]:
         L += ["", "Findings:"]
         for i, f in enumerate(r["findings"], 1):
@@ -218,10 +287,18 @@ def read_json(args) -> dict[str, Any]:
 def main() -> int:
     p = make_parser(__doc__, "Triage literature sources on quality and relevance")
     p.add_argument("--max-age", type=int, default=10, help="years counted as recent (default 10)")
+    p.add_argument("--recent-window", type=int, default=5,
+                   help="years counted as recent in the age profile (default 5)")
+    p.add_argument("--min-recent-share", type=float, default=None,
+                   help="0-1; a recent share below it is a finding (default: off, share reported only)")
     args = p.parse_args()
     if args.max_age < 0:
         raise BadInput("--max-age must be >= 0")
-    report = build(read_json(args), args.max_age)
+    if args.recent_window < 0:
+        raise BadInput("--recent-window must be >= 0")
+    if args.min_recent_share is not None and not 0 <= args.min_recent_share <= 1:
+        raise BadInput("--min-recent-share must be between 0 and 1")
+    report = build(read_json(args), args.max_age, args.recent_window, args.min_recent_share)
     emit(args, report, render(report))
     return 1 if report["findings"] else 0
 

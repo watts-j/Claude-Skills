@@ -195,7 +195,34 @@ Approach:
 - Surface tensions and gaps honestly
 - Synthesize rather than summarize source-by-source
 
-## 13. Common pitfalls
+## 13. Definitions of key terms
+
+Take definitions from the sources, never from memory.
+
+- List the terms the review must define (`key_terms` in the question file).
+- Record each definition a source gives in its extraction record, with a quote and page, and
+  whether the source defines the term itself or cites another source's definition.
+- When a source cites someone else's definition, find the original, read it and cite that
+  (section 7: read what you cite).
+- When sources define a term differently, state which definition the review adopts and why
+  (`adopted_definitions`). A review that leaves the choice unstated lets the reader assume the
+  sources agree.
+
+`extraction_check.py` flags key terms no source defines, terms defined in different ways with no
+adopted definition, and definitions taken second-hand, and prints a definitions table for the
+review's opening section.
+
+## 14. Drafting from the evidence
+
+- Open each paragraph with a claim that spans two or more studies.
+- Cite only sources whose extracted quotes support the claim (`claim_check.py`).
+- Give each contested theme a contrast sentence beside the related claim.
+- Keep the author's own inferences in separate sentences from claims attributed to a source.
+- Write in the user's voice: compare the draft with two or three samples of the user's published
+  writing (`draft_profile.py`).
+- Check every sentence against `composition-rules.md`.
+
+## 15. Common pitfalls
 
 - **Source-by-source summary instead of synthesis.** Reader gets a bibliography, not insight.
 - **No evidence table.** Reader can't assess support strength.

@@ -1,0 +1,8 @@
+Fictional fixture text for testing extraction_check.py; not a real paper.
+Okafor C. Intermittent fasting in type 2 diabetes: a cohort study.
+We define time-restricted eating as eating only during an eight-hour window.
+
+Methods. A prospective cohort of 340 adults was followed for one year.
+Data are available from the authors on request.
+
+Results. Mean HbA1c was 0.4 points lower among participants who fasted.

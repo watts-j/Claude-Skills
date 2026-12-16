@@ -1,0 +1,5 @@
+# Fictional fixture text for testing draft_profile.py.
+
+Time-restricted eating lowers HbA1c in both trials and cohort studies (Ng, 2024; Okafor, 2023). The size of the effect is similar across designs, near half a point (Ng, 2024; Okafor, 2023). Both studies ran for a year or less.
+
+Adherence may limit longer-term benefit. Short studies report completion above 80 percent (Ng, 2024; Okafor, 2023). Longer studies report lower completion (Haddad, 2021; Lindqvist, 2022). We suggest that future trials measure adherence beyond one year.

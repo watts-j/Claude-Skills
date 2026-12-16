@@ -1,0 +1,16 @@
+{"review_name": "Time-restricted eating and HbA1c",
+ "texts_dir": "texts",
+ "key_terms": ["time-restricted eating", "glycemic control"],
+ "records": [
+  {"id": "S-001", "citation": "Ng 2024", "text_file": "S-001.txt", "quality": "high",
+   "evidence": {"method_described": {"value": true, "quote": "participants were blinded to allocation", "page": 2},
+                "sample_size_adequate": {"value": true, "quote": "We enrolled 120 adults with type 2 diabetes", "page": 3}},
+   "theme_findings": [{"theme": "HbA1c reduction", "stance": "supports", "quote": "HbA1c fell by 0.5 percentage points more than in the control group and adherence was high", "page": 3},
+                      {"theme": "Adherence", "stance": "supports", "quote": "86% completing the trial"}],
+   "definitions": [{"term": "time-restricted eating", "definition": "a window of ten hours or fewer",
+                    "quote": "limiting all daily energy intake to a window of ten hours", "page": 1, "defined_by": "self"}]},
+  {"id": "S-002", "citation": "Okafor 2023", "text_file": "S-002.txt", "quality": "high",
+   "evidence": {"method_described": {"value": true, "page": 2}},
+   "definitions": [{"term": "time-restricted eating", "definition": "an eight-hour window",
+                    "quote": "eating only during an eight-hour window", "page": 1, "defined_by": "cites", "cited_source": "Smith 2015"}]},
+  {"id": "S-005", "citation": "Missing text 2021", "text_file": "S-005.txt", "quality": "medium"}]}

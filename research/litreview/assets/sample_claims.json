@@ -1,0 +1,6 @@
+{"records_file": "sample_extraction.json",
+ "claims": [
+  {"id": "C1", "text": "In a trial and a cohort study, time-restricted eating was followed by lower HbA1c.",
+   "cites": ["S-001", "S-002"],
+   "evidence": [{"source": "S-001", "stance": "supports", "quote": "HbA1c fell by 0.5 percentage points", "page": 3},
+                {"source": "S-002", "stance": "supports", "quote": "Mean HbA1c was 0.4 points lower", "page": 3}]}]}

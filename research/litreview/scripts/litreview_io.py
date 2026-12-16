@@ -67,3 +67,37 @@ def run(main_fn) -> int:
     except BadInput as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
+
+
+def read_object_file(path: Path) -> dict[str, Any]:
+    """Read a JSON object from a file named inside another input (unusable -> BadInput)."""
+    try:
+        raw = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as e:
+        raise read_failed(str(path), e)
+    return parse_object(raw, str(path))
+
+
+def norm_text(s: str) -> str:
+    """Normalise text for quote matching: hyphenated line breaks, curly quotes, case, whitespace."""
+    s = s.replace("­", "").replace("-\n", "").replace("‐\n", "")
+    for a, b in (("‘", "'"), ("’", "'"), ("“", '"'), ("”", '"'),
+                 ("–", "-"), ("—", "-"), ("ﬁ", "fi"), ("ﬂ", "fl")):
+        s = s.replace(a, b)
+    return " ".join(s.split()).lower()
+
+
+def load_pages(path: Path) -> list[str] | None:
+    """Read a text copy of a PDF. Pages are split on form feeds (pdftotext writes one per page).
+    Returns normalised pages, or None if the file cannot be read."""
+    try:
+        raw = path.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+    return [norm_text(p) for p in raw.split("\f")]
+
+
+def locate_quote(quote: str, pages: list[str]) -> list[int]:
+    """1-based page numbers on which the normalised quote occurs (empty if not found)."""
+    q = norm_text(quote)
+    return [i for i, p in enumerate(pages, 1) if q and q in p]

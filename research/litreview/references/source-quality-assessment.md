@@ -196,7 +196,25 @@ For each candidate source:
 6. **Notes:** what does it contribute? what are its limitations?
 7. **Tag:** themes + methodology + key findings
 
-## 10. Common pitfalls
+## 10. Finding seminal works
+
+A seminal work is an early study or paper that later research builds on. Read it before the
+recent work: it often holds the original definitions (see extraction_check.py).
+
+Ways to identify candidates:
+
+- **Citation counts compared within the field and period**, not across disciplines (section 5).
+- **Backward chaining from recent reviews:** follow the references of two or three recent reviews
+  to the works they treat as starting points.
+- **Claude's list:** Claude may name 3-5 candidates, each with a DOI or link. The list comes from
+  Claude's memory and can name papers that do not exist; each candidate stays unverified until the
+  user opens the link and confirms it is the paper named.
+
+In the sources file, mark a confirmed seminal work `"seminal": true` with its `doi` or `url`.
+`source_quality_scorer.py` then records its recency check as "not applicable", lists it
+separately, and flags a seminal source without a link and a review with no seminal source.
+
+## 11. Common pitfalls
 
 - **Including by venue alone.** A bad paper in a great venue is still bad.
 - **Excluding by venue alone.** A great paper in a small venue is still great.

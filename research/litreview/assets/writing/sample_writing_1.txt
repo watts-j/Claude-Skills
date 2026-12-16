@@ -1,0 +1,5 @@
+# Fictional fixture text for testing draft_profile.py.
+
+Meal timing has drawn attention as a low-cost addition to diabetes care (Ng, 2024; Okafor, 2023). We argue that the evidence is promising but narrow. Trials and cohort studies agree on the direction of the effect on HbA1c (Ng, 2024; Lindqvist, 2022). They differ on how long the effect lasts.
+
+Adherence may explain part of that difference. Ng (2024) and Okafor (2023) both report completion above 80 percent over short periods. Longer studies report lower adherence (Haddad, 2021; Lindqvist, 2022). We suggest that duration, not the eating window, limits the benefit.

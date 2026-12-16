@@ -1,0 +1,12 @@
+Fictional fixture text for testing extraction_check.py; not a real paper.
+Ng A, Patel R. Time-restricted eating and HbA1c: a randomised trial.
+Introduction. Time-restricted eating is defined here as limiting all
+daily energy intake to a window of ten hours or fewer.
+
+Methods. Participants were randomly allocated to time-restricted eat-
+ing or usual care using a computer-generated sequence.
+We enrolled 120 adults with type 2 diabetes from four clinics.
+
+Results. HbA1c fell by 0.5 percentage points more than in the control group.
+Adherence was high, with 86% completing the trial.
+Limitations. The trial lasted only six months.

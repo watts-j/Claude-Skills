@@ -1,0 +1,5 @@
+# Fictional fixture text for testing draft_profile.py.
+
+Studies of school breakfast programmes report gains in attendance (Rossi, 2019; Chen, 2020). The gains are smaller in rural districts (Chen, 2020; Mbeki, 2021). We read this contrast as a sign that travel time matters more than the meal itself.
+
+Two evaluations measured learning directly (Rossi, 2019; Mbeki, 2021). Both found effects that faded within a year. These results suggest that attendance and learning may respond to different parts of the programme.
