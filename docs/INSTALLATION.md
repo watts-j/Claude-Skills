@@ -1,6 +1,6 @@
 # Installation Guide - AI Skills Library
 
-Complete installation guide for all 411 production-ready skills across 21 domains, 1,099 Python tools, 16 agents, 26 slash commands, 21 compound sub-skills, 18 compliance frameworks and 6 CI/CD workflows. Works with Claude Code, Claude.ai, Cursor, Copilot, Codex, Gemini CLI, Windsurf, Cline, Aider, Goose, ChatGPT and more.
+Complete installation guide for all 411 production-ready skills across 21 domains, 1,103 Python tools, 16 agents, 26 slash commands, 21 compound sub-skills, 18 compliance frameworks and 6 CI/CD workflows. Works with Claude Code, Claude.ai, Cursor, Copilot, Codex, Gemini CLI, Windsurf, Cline, Aider, Goose, ChatGPT and more.
 
 ## Table of Contents
 
@@ -964,5 +964,5 @@ See `.codex/skills-index.json` for the complete manifest with descriptions.
 ---
 
 **Last Updated:** December 2026
-**Skills Version:** 5.1.0 (411 production skills, 1,099 Python tools, 16 agents, 26 slash commands, 21 compound sub-skills, 6 CI/CD workflows)
+**Skills Version:** 5.1.0 (411 production skills, 1,103 Python tools, 16 agents, 26 slash commands, 21 compound sub-skills, 6 CI/CD workflows)
 **Universal Installer:** [Agent Skills CLI](https://github.com/Karanjot786/agent-skills-cli)

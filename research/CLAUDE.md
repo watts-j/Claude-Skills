@@ -27,7 +27,7 @@ competitive analysis (which focuses on positioning).
   reliability scoring. Use when building a deal-prep dossier, executive
   briefing, market-entry analysis, or due-diligence overview.
 
-**Total Tools:** 12 Python automation tools (stdlib only)
+**Total Tools:** 16 Python automation tools (stdlib only)
 
 ## Common Patterns
 

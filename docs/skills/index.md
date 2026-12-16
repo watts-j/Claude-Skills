@@ -18,7 +18,7 @@ title: Skill Catalog
 | Business Growth | 21 | 69 | [View all](business.md#business-growth) |
 | Legal (Experimental) | 17 | 35 | [View all](legal.md) |
 | Product Team | 15 | 49 | [View all](product.md) |
-| Research (new) | 4 | 14 | [View all](research.md) |
+| Research (new) | 4 | 18 | [View all](research.md) |
 | Personal Productivity | 14 | 19 | [View all](other.md) |
 | Vertical Advisors | 7 | 7 | [View all](other.md) |
 | Data & Analytics | 8 | 35 | [View all](other.md#data--analytics) |
@@ -31,7 +31,7 @@ title: Skill Catalog
 | Tools — LinkedIn suite (new) | 12 | 27 | [View all](tools.md) |
 | Finance | 4 | 13 | [View all](business.md#finance) |
 | Workflow (meta-skills) | 3 | 4 | [View all](other.md) |
-| **Total** | **411** | **1,099** | |
+| **Total** | **411** | **1,103** | |
 
 ## Skill Package Structure
 

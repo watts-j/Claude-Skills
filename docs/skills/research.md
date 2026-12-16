@@ -5,7 +5,7 @@ description: Structured research workflows for academic, R&D, IP, and intelligen
 
 # Research Skills
 
-**4 skills** with **12 stdlib-only Python tools** for structured research workflows.
+**4 skills** with **16 stdlib-only Python tools** for structured research workflows.
 
 This domain covers research that's distinct from user research (`product-team/`) and competitive analysis (`marketing/`). Focus: academic depth, IP rigor, grant discipline, and intelligence-grade dossiers — with the source-quality and fact/inference discipline that separates real research from confident guesses.
 
@@ -22,9 +22,13 @@ For academic and R&D literature reviews. PRISMA-adapted protocol for non-medical
 
 **Workflows:**
 
-- Plan the search → `search_strategy_builder.py` (databases, Boolean queries, filters, PRISMA log template)
-- Score source quality → `source_quality_scorer.py` (6 dimensions: methodology, sample, peer review, reproducibility, recency, citation impact)
-- Synthesize themes → `thematic_synthesis_builder.py` (evidence table, gap identification, contested-theme detection)
+- Plan the search → `search_strategy_builder.py` (broad and narrow Boolean queries per database incl. EBSCO, ScienceDirect, Gale; criteria with reasons; PRISMA log template)
+- Score source quality → `source_quality_scorer.py` (6 dimensions: methodology, sample, peer review, reproducibility, recency, citation impact; seminal sources; age profile)
+- Import database exports → `import_records.py` (RIS/BibTeX, deduplication by DOI)
+- Check extraction records against source texts → `extraction_check.py` (quotes, pages, definitions table)
+- Synthesize themes → `thematic_synthesis_builder.py` (evidence table, gap identification, contested-theme detection, overview themes)
+- Check claims against quoted evidence → `claim_check.py`
+- Compare a draft with your own writing → `draft_profile.py`
 
 **Use when:** systematic literature review, R&D grounded report, scoping review, dissertation prep, audit of existing review for bias / methodological flaws.
 

@@ -2,7 +2,7 @@
 
 ## What This Repository Is
 
-This is the **universal AI skills library** — **411 production-ready skill packages across 21 professional domains** with **1,099 Python automation tools**, 16 agents, 26 slash commands, and 6 CI/CD workflows. It works with every major AI coding assistant: Claude Code, Cursor, Copilot, Codex / ChatGPT, Gemini CLI, Windsurf, Cline, Aider, Goose, and more.
+This is the **universal AI skills library** — **411 production-ready skill packages across 21 professional domains** with **1,103 Python automation tools**, 16 agents, 26 slash commands, and 6 CI/CD workflows. It works with every major AI coding assistant: Claude Code, Cursor, Copilot, Codex / ChatGPT, Gemini CLI, Windsurf, Cline, Aider, Goose, and more.
 
 **This is NOT a traditional application.** It's a library of self-contained skill packages meant to be extracted and deployed by users into their own workflows.
 

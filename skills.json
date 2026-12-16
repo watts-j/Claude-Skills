@@ -7,7 +7,7 @@
   "author": "borghei",
   "license": "MIT + Commons Clause",
   "total_skills": 411,
-  "updated": "2026-12-03",
+  "updated": "2026-12-16",
   "domains": {
     "business-growth": {
       "count": 21,
@@ -71,7 +71,7 @@
     },
     "research": {
       "count": 4,
-      "tools": 14
+      "tools": 18
     },
     "research-ops": {
       "count": 5,
@@ -7758,12 +7758,12 @@
     },
     {
       "name": "litreview",
-      "description": "Literature review for academic and R&D research: search strategy, source assessment, synthesis, and citation management. Use when conducting a systematic literature review, building a bibliography, or preparing a research-grounded report. Builds per-database Boolean queries, triages sources on quality and relevance, and builds a theme evidence table with gaps. Use when you have a research question, a list of sources with metadata, or tagged findings to check.",
+      "description": "Literature review for academic and R&D research: overview, search strategy, source assessment, extraction from PDFs, definitions, synthesis, claim checking and drafting. Use when conducting a systematic literature review, building a bibliography, updating an older review, finding evidence for a claim, or drafting a review section. Builds broad and narrow Boolean queries per database, imports RIS/BibTeX exports, triages sources, checks quotes against source texts, and builds a theme evidence table with gaps.",
       "path": "research/litreview/SKILL.md",
       "domain": "research",
       "category": "research",
       "subdomain": "",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "license": "MIT + Commons Clause",
       "tags": [
         "literature-review",
@@ -7773,7 +7773,7 @@
         "prisma",
         "academic"
       ],
-      "tools": 4,
+      "tools": 8,
       "has_references": true,
       "has_assets": true
     },
