@@ -65,6 +65,27 @@ DATABASES = {
     "PsycInfo": _suffix(".ti,ab,id"),
     "arXiv": _prefix("abs:"),
     "SSRN": lambda g: g,
+    # Verified 2026-12-16 against EBSCO Connect "Searching with Field Codes": a field code applies
+    # to a parenthesised group, e.g. AU (Smith AND Peters NOT Lee).
+    "EBSCO": lambda g: f"(TI {g} OR AB {g})",
+    # Verified 2026-12-16 against ScienceDirect Support Center "How do I use the advanced search?":
+    # no typed field syntax; the query goes into a form field.
+    "ScienceDirect": lambda g: g,
+    # Gale "Advanced Search Tip Sheet" (2024): fields are chosen from a drop-down; no typed codes.
+    "Gale": lambda g: g,
+}
+# Where a query is entered and what the vendor documents, printed with that database's queries.
+DB_NOTES = {
+    "EBSCO": "Type search terms in lowercase; use uppercase only for field codes and Boolean operators. "
+             "Field codes vary by database. In one supported database, XB searches title and abstract "
+             "together. Source: EBSCO Connect, 'Searching with Field Codes' and 'XB Field Code'.",
+    "ScienceDirect": "Paste into Advanced search > Show more fields > 'Title, abstract, or author-specified "
+                     "keywords'. Boolean operators must be uppercase; proximity operators are not supported. "
+                     "Source: ScienceDirect Support Center, 'How do I use the advanced search?'.",
+    "Gale": "Choose the field (e.g. Keyword or Subject) in Advanced Search's Field drop-down; Gale documents "
+            "no typed field codes. Gale's tip sheet does not say how it treats typed Boolean operators and "
+            "parentheses: check the result count against a simpler search. Source: Gale, 'Advanced Search "
+            "Tip Sheet'.",
 }
 FRAMES = {
     "pico": ["population", "intervention", "comparator", "outcome"],
@@ -73,13 +94,16 @@ FRAMES = {
 }
 
 
-def quote(t: str) -> str:
+def quote(t: str, db: str = "") -> str:
     t = t.strip()
+    # EBSCO reads an uppercase two-letter word as a field code unless it is quoted.
+    if db == "EBSCO" and len(t) == 2 and t.isalpha() and t.isupper():
+        return f'"{t}"'
     return f'"{t}"' if " " in t else t
 
 
-def group(terms: list[str]) -> str:
-    return "(" + " OR ".join(quote(t) for t in terms) + ")"
+def group(terms: list[str], db: str = "") -> str:
+    return "(" + " OR ".join(quote(t, db) for t in terms) + ")"
 
 
 FILTER_KEYS = {"years": "date range", "languages": "language", "study_types": "study type"}
@@ -191,8 +215,10 @@ def build(spec: dict[str, Any]) -> dict[str, Any]:
             add("unknown-database", f"databases includes {db!r}",
                 f"no syntax known for it; use one of: {', '.join(DATABASES)} or write its query by hand")
             continue
-        queries[db] = {"broad": " AND ".join(wrap(group(terms[c])) for c in core),
-                       "narrow": " AND ".join(wrap(group(t)) for t in terms.values())}
+        queries[db] = {"broad": " AND ".join(wrap(group(terms[c], db)) for c in core),
+                       "narrow": " AND ".join(wrap(group(t, db)) for t in terms.values())}
+        if db in DB_NOTES:
+            queries[db]["note"] = DB_NOTES[db]
 
     filters_raw = spec.get("filters") or {}
     if not isinstance(filters_raw, dict):
@@ -264,6 +290,8 @@ def render(r: dict[str, Any]) -> str:
     L.append(f"Core concepts (broad query): {', '.join(r['core_concepts'])}")
     for db, q in r["queries"].items():
         L += [f"[{db}]", f"  broad:  {q['broad']}", f"  narrow: {q['narrow']}"]
+        if q.get("note"):
+            L.append(f"  note:   {q['note']}")
     if r["filter_reasons"]:
         L += ["", "Filters to set by hand (not encoded in the queries):"]
         L += [f"  {f['filter']}: {f['value']}  (reason: {f['reason'] or 'NOT GIVEN'})" for f in r["filter_reasons"]]

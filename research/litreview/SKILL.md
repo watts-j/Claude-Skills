@@ -82,7 +82,7 @@ Criteria (paste into the methods section):
 PASS
 ```
 
-Writes a broad query (core concepts only; set `core_concepts`, default the first two in the frame) and a narrow query (every concept) for each database, a criteria table with reasons, and the key terms to define. It flags empty or single-synonym concepts, unknown databases, a single database, inverted year ranges, missing filters, criteria or filters without a reason, and a broad query that equals the narrow one. Year, language and study-type filters are listed, not encoded in the queries: set them in each database.
+Writes a broad query (core concepts only; set `core_concepts`, default the first two in the frame) and a narrow query (every concept) for each database, a criteria table with reasons, and the key terms to define. Supported databases include PubMed, Scopus, Web of Science, Embase, PsycInfo, EBSCO, ScienceDirect and Gale; for EBSCO, ScienceDirect and Gale it prints where to enter the query and what the vendor documents (`references/search-strategy-and-prisma.md` section 12). It flags empty or single-synonym concepts, unknown databases, a single database, inverted year ranges, missing filters, criteria or filters without a reason, and a broad query that equals the narrow one. Year, language and study-type filters are listed, not encoded in the queries: set them in each database.
 
 ### 2. Run the searches and import the results
 

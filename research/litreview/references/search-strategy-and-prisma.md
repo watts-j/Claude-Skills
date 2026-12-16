@@ -213,6 +213,15 @@ the same way: database, date, exact query, hit count.
    to the database searches; they do not replace them, because a connector's relevance ranking
    cannot be repeated exactly.
 
+### Library databases: where each query goes (checked 2026-12-16)
+
+| Database | Query form written by the builder | Vendor source |
+|---|---|---|
+| EBSCO (EBSCOhost) | `(TI (...) OR AB (...))` per concept. A field code applies to a parenthesised group. Type terms in lowercase; quote an uppercase two-letter term, which EBSCO would read as a field code. Field codes vary by database | EBSCO Connect, "Searching with Field Codes" and "EBSCOhost XB Field Code" (connect.ebsco.com) |
+| ScienceDirect | Plain Boolean groups, pasted into Advanced search > "Title, abstract, or author-specified keywords". AND, OR, NOT in uppercase; parentheses for nesting; quotes for phrases; no proximity operators | ScienceDirect Support Center, "How do I use the advanced search?" (service.elsevier.com, answer 25974) |
+| Gale | Plain Boolean groups; choose the field in Advanced Search's Field drop-down. Gale's tip sheet documents no typed field codes and does not say how typed Boolean operators are treated | Gale, "Advanced Search Tip Sheet" (support.gale.com/doc/tips-advanced-search) |
+| Web of Science (Web of Knowledge) | `TS=(...)` | Already in the builder |
+
 ## 13. Updating an existing review
 
 1. Score the old reference list with `source_quality_scorer.py` and read its age profile.
