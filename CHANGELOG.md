@@ -5,6 +5,25 @@ All notable changes to the Claude Skills Library will be documented in this file
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- 4 tools in `research/litreview`, all offline and standard library only:
+  - `import_records.py`: merges RIS or BibTeX exports from EBSCO, ScienceDirect, Gale, Web of Science, Scopus, PubMed, Zotero or a connector, removes duplicates by DOI (or title and year), and writes the source scorer's input file.
+  - `extraction_check.py`: checks the quotes and page numbers in each source's extraction record against a text copy of its PDF, flags key terms no source defines and terms the sources define differently, and prints a definitions table. It also writes the scorer's and synthesis builder's input files.
+  - `claim_check.py`: rates each claim in a draft supported, partly supported or not supported from quotes found in its cited sources, and flags claims that rest on one source or meet disconfirming evidence.
+  - `draft_profile.py`: compares a draft's sentence length, paragraph length, first person, hedges and citations with samples of your own writing, and reports the share of sentences that cite two or more sources.
+- `litreview` workflows: a pre-search overview labelled as Claude's recall, candidate seminal papers that stay unverified until you open their links, three search routes (database export, a browser tool with a rate-limit rule, a search connector), "Update my existing review", "Support a claim" and "Draft a section". Drafts are checked against a copy of the composition rules (`references/composition-rules.md`).
+- `litreview` assets: an overview template, an extraction-record template, and fictional sample, flawed and malformed inputs for every command.
+
+### Changed
+
+- `search_strategy_builder.py` writes a broad query (core concepts only) and a narrow query (every concept) for each database, asks for a reason for each criterion and filter, prints a criteria table for the methods section, and lists the key terms to define. It now writes EBSCO, ScienceDirect and Gale queries, checked against each vendor's help pages, with a note on where to enter them.
+- `source_quality_scorer.py` accepts `"seminal": true`: the recency check is not applied, a DOI or link is required, and a review with no seminal source is flagged. A new age profile reports the share of sources published within `--recent-window` years; `--min-recent-share` turns a low share into a finding and is off by default.
+- `thematic_synthesis_builder.py` accepts `overview_themes` and reports any that no collected source addresses as `overview-not-found`.
+- Tool count: 1,103 (was 1,099).
+
 ## [5.1.0] - 2026-12-03
 
 ### Added
